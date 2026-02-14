@@ -1,0 +1,43 @@
+# Daily News Digest Agent - Requirements
+# =======================================
+# Python 3.11+ required
+# Install: pip install -r requirements.txt
+
+# Core RSS parsing
+feedparser>=6.0.10
+
+# HTTP requests (feedparser dependency)
+requests>=2.31.0
+
+# Article extraction
+newspaper3k>=0.2.8
+lxml>=4.9.0
+lxml_html_clean>=0.1.0
+
+# Text summarization (TextRank)
+sumy>=0.11.0
+nltk>=3.8.0
+
+# Telegram bot
+python-telegram-bot>=20.0
+
+# Environment variables
+python-dotenv>=1.0.0
+
+# Date parsing
+python-dateutil>=2.8.2
+
+# ============================================
+# OPTIONAL: HuggingFace Transformers
+# Uncomment for better summarization quality
+# (requires more RAM and longer processing)
+# ============================================
+# transformers>=4.35.0
+# torch>=2.1.0
+
+# ============================================
+# Development dependencies (optional)
+# ============================================
+# pytest>=7.4.0
+# black>=23.0.0
+# flake8>=6.0.0

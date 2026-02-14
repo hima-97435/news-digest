@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily News Digest — 2026-02-14</title>
+    <meta name="description" content="Your personalized daily news digest covering AI, Tech, India, and Geopolitics">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --accent: #3b82f6;
+            --border: #475569;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .date {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+        
+        .top-story {
+            background: linear-gradient(135deg, #1e3a5f, #2d1b4e);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            border: 1px solid #3b82f6;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .top-story::before {
+            content: "⭐ TOP STORY";
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .top-story h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-right: 100px;
+        }
+        
+        .top-story a {
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+        
+        .top-story a:hover {
+            text-decoration: underline;
+        }
+        
+        .top-story .meta {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .top-story .summary {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+        
+        .category {
+            margin-bottom: 2.5rem;
+        }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--border);
+        }
+        
+        .category-emoji {
+            font-size: 1.75rem;
+        }
+        
+        .category-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+        
+        .article {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        
+        .article:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+        }
+        
+        .article-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .article-title a {
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+        
+        .article-title a:hover {
+            color: var(--accent);
+        }
+        
+        .article-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .source {
+            background: var(--bg-card);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+        }
+        
+        .article-summary {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        
+        footer {
+            text-align: center;
+            padding-top: 3rem;
+            margin-top: 3rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+        
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .update-time {
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        @media (max-width: 640px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .top-story {
+                padding: 1.5rem;
+            }
+            
+            .top-story::before {
+                position: static;
+                display: inline-block;
+                margin-bottom: 1rem;
+            }
+            
+            .top-story h2 {
+                padding-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">📰</div>
+            <h1>Daily News Digest</h1>
+            <p class="date">February 14, 2026</p>
+        </header>
+
+        <section class="top-story">
+            <h2><a href="https://www.thehindu.com/news/international/russia-ukraine-peace-talk-round-two-geneva-dates-updates/article70628146.ece" target="_blank" rel="noopener">New round of U.S.-brokered Ukraine peace talks in Geneva from February 17; Vladimir Medinsky to lead Russian delegation</a></h2>
+            <p class="meta">
+                <span class="source">The Hindu - International</span>
+                • Geopolitics / International Relations
+            </p>
+            <p class="summary">Another round of U.S.-brokered talks between envoys from Russia and Ukraine will take place next week in Geneva, days ahead of the fourth anniversary of the all-out Russian invasion of its neighbour, officials in Moscow and Kyiv said on Friday (Fe...</p>
+        </section>
+
+        <section class="category">
+            <div class="category-header">
+                <span class="category-emoji">🤖</span>
+                <h2 class="category-title" style="color: #8B5CF6">AI / Machine Learning</h2>
+            </div>
+
+            <article class="article">
+                <h3 class="article-title">
+                    <a href="https://news.ycombinator.com/item?id=47011309" target="_blank" rel="noopener">Painting Is a Program, Poetry Is a Prompt: Rethinking AI&#39;s Role</a>
+                </h3>
+                <div class="article-meta">
+                    <span class="source">Hacker News</span>
+                </div>
+                <p class="article-summary">“Painting” has been a key vehicle for transmitting Western civilization, whereas in China this role has been taken over by “poetry.” Painting is like a program, while poetry is more like a continually evolving set of requirements that must be alig...</p>
+            </article>
+
+            <article class="article">
+                <h3 class="article-title">
+                    <a href="https://seed.bytedance.com/en/blog/seed2-0-%E6%AD%A3%E5%BC%8F%E5%8F%91%E5%B8%83" target="_blank" rel="noopener">ByteDance Seed2.0 LLM: breakthrough in complex real-world tasks</a>
+                </h3>
+                <div class="article-meta">
+                    <span class="source">Hacker News</span>
+                </div>
+                <p class="article-summary">Article URL: https://seed.bytedance.com/en/blog/seed2-0-%E6%AD%A3%E5%BC%8F%E5%8F%91%E5%B8%83 Comments URL: https://news.ycombinator.com/item?id=47012187 Points: 3 # Comments: 3</p>
+            </article>
+
+            <article class="article">
+                <h3 class="article-title">
+                    <a href="https://github.com/gtsbahamas/hallucination-reversing-system" target="_blank" rel="noopener">Show HN: Lucid – Catch hallucinations in AI-generated code before they ship</a>
+                </h3>
+                <div class="article-meta">
+                    <span class="source">Hacker News</span>
+                </div>
+                <p class="article-summary">Benchmark Results LUCID was evaluated on two standard code generation benchmarks. All results validated by running real test suites, not LLM judgment.</p>
+            </article>
+
+            <article class="article">
+                <h3 class="article-title">
+                    <a href="https://news.google.com/rss/articles/CBMikwFBVV95cUxOb0tzMU9uQ0ljQmxncVZMOE1YRVVuU09fWGs4R3NERllETzBMWFJFRnRiX0Iwb2c0QmM3SGZvcUZqZ3Q2T0tzYjR5cUJWRTZYTHItRVZZYmF1emVGWnZqN05GTDRDcjNPSmM3OFdVQzJZNUpJZmRVMEVwZHpYZVIteDBDUUprZkdGeUJjMzlpdmJTZm8?oc=5" target="_blank" rel="noopener">Machine Learning Now Personalises Treatment Effects From Complex, Continuous Data</a>
+                </h3>
+                <div class="article-meta">
+                    <span class="source">Google News - AI</span>
+                </div>
+                <p class="article-summary">Machine Learning Now Personalises Treatment Effects From Complex, Continuous Data&amp;nbsp;&amp;nbsp;Quantum Zeitgeist</p>
+            </article>
+
+            <article class="article">
+                <h3 class="article-title">
+                    <a href="https://www.helloaria.io/" target="_blank" rel="noopener">Show HN: HelloAria – AI task manager where you talk instead of type</a>
+                </h3>
+                <div class="article-meta">
+                    <span class="source">Hacker News</span>
+                </div>
+                <p class="article-summary">Smart Automation Automate reminders, follow-ups, and daily to-dos so you can focus on what truly matters — not managing tasks. Get started → Unified Workspace Keep your notes, meetings, and goals connected in one intelligent space that learns and ...</p>
+            </article>
+        </section>
+
+        <section class="category">
+            <div class="category-header">
+                <span class="category-emoji">💻</span>
+                <h2 class="category-title" style="color: #3B82F6">Tech / Cybersecurity / Big Tech</h2>
+            </div>
+
+            <article class="article">
+                <h3 class="article-title">
+                    <a href="https://news.google.com/rss/articles/CBMi_AFBVV95cUxOU21mbTUzRGdmaW0ybnN5bmVfYnU2Q3BEMHN3SHJSODYwMWtBNnVWbEs5MzUxelJraFY2ajhWNU54eUNRZWJaSXcta2JPLWpveS1HT29vUWh2blNzNHdMc2lpd1pNVzZ6QUxHdmZNUWZTUkJ2ZVdoQ2tLdGtJdnh6MkJoNDZwTHY3OG5ROXNwMWVtR3U2cmdkVi14amtOejRkYWIzdl81bGM3N3B6Tmw1Ukx5SERDeWhoUG5uTmJMX2FiWUtxbjBLcHFqOTRxRkVlWDREaUJmaXFjM1owcm9VbGFMYzltVmVUczBST2Vjc09LUEVIRmdDX1dDMi0?oc=5" target="_blank" rel="noopener">Google, Microsoft, Meta, Amazon, Apple: Big Tech leadership in US stock market breaking down?</a>
+                </h3>
+                <div class="article-meta">
+                    <span class="source">Google News - Big Tech</span>
+                </div>
+                <p class="article-summary">Google, Microsoft, Meta, Amazon, Apple: Big Tech leadership in US stock market breaking down?&amp;nbsp;&amp;nbsp;MSN</p>
+            </article>
+
+            <article class="article">
+                <h3 class="article-title">
+                    <a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxQNklJMGpmcEtzODJJS1ZjUmg4ZHBacUtXS1JCZmp2YWRDQkY1UVpXbHVmeHBIVEZPcjcxTjk0ZUtfZFFjdlA1TENfMVZLdkhFT2N3SWRZU0txek1jeUZMWi1LSU1DU2RYdXRzQlZRMVdQUFczem9xWDVUOHd5NjBkTENKVnpZR19kS1VUNFZtUDcwWU9MOXJ5Yk5tX2ZEQkNDbERzUUJ5TlBhZk9CdDBwWlNvZV9KWUF3dDdTctIBwgFBVV95cUxOMVFTektidGJXTm9zS0JFbjRFREo5M0xWVVBMLVFReV9MdkxidDVOWW92Tl9JTmZrbFZoX3JZZFNiT3ZqcktsYnYwdmdLdWtMYmhNb0FoSWh2T2lSelVPdnhhUldZUENMcktra3VwMV94RmVjVGdFeUxUOHB5VGJaZ3JTYzFDd0JIeEFCODh0MldNaFVFVWp3R1d4YlhuSmVneXVWQ1g0Uk1XWHBiMGFyWWt4eGdRMGN6NXozakt1RGZKdw?oc=5" target="_blank" rel="noopener">AI roles dominate H-1B hiring at Amazon, Meta, Google and Microsoft in FY25</a>
+                </h3>
+                <div class="article-meta">
+                    <span class="source">Google News - Big Tech</span>
+                </div>
+                <p class="article-summary">AI roles dominate H-1B hiring at Amazon, Meta, Google and Microsoft in FY25&amp;nbsp;&amp;nbsp;storyboard18.com</p>
+            </article>
+
+            <article class="article">
+                <h3 class="article-title">
+                    <a href="https://www.politico.eu/article/tiktok-meta-facebook-instagram-brussels-kill-infinite-scrolling/" target="_blank" rel="noopener">The EU moves to kill infinite scrolling</a>
+                </h3>
+                <div class="article-meta">
+                    <span class="source">Hacker News - Top</span>
+                </div>
+                <p class="article-summary">The fact that the Commission said TikTok should change the basic design of its service is “ground-breaking for the business model fueled by surveillance and advertising,&quot; said Katarzyna Szymielewicz, president of the Panoptykon Foundation, a Polis...</p>
+            </article>
+
+            <article class="article">
+                <h3 class="article-title">
+                    <a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxPakt3ZWhvOHFlS2YxNHJZM0dUZTBPTDhsXzRtMjhCdkdMcF9nUmI1eFdscHNoajRrRGZyYXROdUtmcmxqU0RnZEFTOUlzZmNrOXRIcXRzR3VfVlEwaFljT1kwWnpyWUVGalJHMnFORUpTd2VrWHN0ekt4azNOQ2lON2RUaERCXzN6TmZjWU5fRmdycUVNb3NHaDVFY0tMdV9fMmZpbkx2emZrelV2UkMwa3pYejRVaEVkSlNnMw?oc=5" target="_blank" rel="noopener">Kurd Hacker Forum: Rising Dark Web Threat to Middle Eastern Data Security</a>
+                </h3>
+                <div class="article-meta">
+                    <span class="source">Google News - Cybersecurity</span>
+                </div>
+                <p class="article-summary">Kurd Hacker Forum: Rising Dark Web Threat to Middle Eastern Data Security&amp;nbsp;&amp;nbsp;iZOOlogic</p>
+            </article>
+
+            <article class="article">
+                <h3 class="article-title">
+                    <a href="https://news.ycombinator.com/item?id=47007584" target="_blank" rel="noopener">Ask HN: Are there examples of 3D printing data onto physical surfaces?</a>
+                </h3>
+                <div class="article-meta">
+                    <span class="source">Hacker News - Top</span>
+                </div>
+                <p class="article-summary">I had a thought about encoding a very small amount of data onto some kind of &quot;disk&quot; using 3D printing as the mechanism for filament-based storage. The assumption was that using common 3D printer measurement tools (like for bed-leveling) would prov...</p>
+            </article>
+        </section>
+
+        <section class="category">
+            <div class="category-header">
+                <span class="category-emoji">🇮🇳</span>
+                <h2 class="category-title" style="color: #F97316">India National News</h2>
+            </div>
+
+            <article class="article">
+                <h3 class="article-title">
+                    <a href="https://www.thehindu.com/news/national/odisha/bjp-hints-at-fielding-three-candidates-for-rajya-sabha-election-from-odisha/article70628778.ece" target="_blank" rel="noopener">BJP hints at fielding three candidates for Rajya Sabha election from Odisha</a>
+                </h3>
+                <div class="article-meta">
+                    <span class="source">The Hindu - National</span>
+                </div>
+                <p class="article-summary">The Bharatiya Janata Party (BJP) on Friday (February 13, 2026) exuded confidence that the party would send three out of four seats from the Odisha quota to Rajya Sabha next month. The tenure of four Rajya Sabha members of Odisha is coming to an en...</p>
+            </article>
+
+            <article class="article">
+                <h3 class="article-title">
+                    <a href="https://www.thehindu.com/news/national/telangana/fourth-consecutive-win-for-congress-since-2023/article70629881.ece" target="_blank" rel="noopener">Telangana municipal polls: Fourth consecutive win for Congress in State since 2023</a>
+                </h3>
+                <div class="article-meta">
+                    <span class="source">The Hindu - National</span>
+                </div>
+                <p class="article-summary">The Congress has continued its electoral winning streak in Telangana for the fourth consecutive time in the past two years, reinforcing its growing political dominance since it wrested power from the Bharat Rashtra Samithi (BRS) in the 2023 Assemb...</p>
+            </article>
+
+            <article class="article">
+                <h3 class="article-title">
+                    <a href="https://www.thehindu.com/news/national/congress-aitmc-congratulate-bnp-for-winning-parliamentary-elections-in-bangladesh/article70629564.ece" target="_blank" rel="noopener">Congress, Trinamool congratulate BNP for winning parliamentary elections in Bangladesh</a>
+                </h3>
+                <div class="article-meta">
+                    <span class="source">The Hindu - National</span>
+                </div>
+                <p class="article-summary">Opposition parties, including the Congress and the Trinamool Congress, on Friday (February 13, 2026) congratulated the BNP for winning the parliamentary elections in Bangladesh. The Bangladesh Nationalist Party (BNP) led by its chairman Tarique Ra...</p>
+            </article>
+
+            <article class="article">
+                <h3 class="article-title">
+                    <a href="https://news.google.com/rss/articles/CBMi9gFBVV95cUxPSmRwWVhJdVR3SVBGRnZlNncwbDNWZDE1LXFBdlFDa3g1OHZNSWlpdDVPUlo0bVE2QkYxeU1JRGFDTGo5TlpPd2RjZGdvVGVNNXFTaUlpS2l2V3pGQy1RRGZfczBDbGttNzQ4clNRU29hZ3JpdnQ5RFdDNGgyM1NDdnFjTTBnc0xZRVVQOTBGWFh2blktdElEbzMwY1NOTjVVU1cwSC1tS0lQU014Q0RteEpYTjBWWllmMDVZWHJDS05FWG9ablRTMXZqZnBBeXRhR0lKaEVrdi1yTlV2UmtCT1VBcDFySTJ1Qkl5WFZvY2hMTGdkWnfSAfwBQVVfeXFMUFBSczNIUlRvb3gzaUdWUUxDbnBRTV9ROExmM0JUMU1hVDlkMG9qR2wwa3cxN1Q1RlRyRzl4MVZ2MTMyZUpfS29qMEJUY3NEa1FtRFhFWUgydkVRNnJyelhBd01VdlBwWmFTRDQtRW05YjRYVWVkdzk5R3B4RENBMzFIem1MRnJ5VUpXdGNVQm9LQ3FFenFFNzM5TWFKUEdXWHh2OW1zQU1HcUFpRHhkbDlhX0JRQzBpVmNMYWN2V1dCcE9fbFJ6cUg4d1JhZ3IxUFhBeGtDN3U2bWpMV3ExdlFBa3VsYXRlLVE5VnNza2QzaWdQVmFvVGp2SU5a?oc=5" target="_blank" rel="noopener">BJP leaders walk out of all-party meet on RDG, call it ‘propaganda’; ‘Opp in tight position’: CM</a>
+                </h3>
+                <div class="article-meta">
+                    <span class="source">Google News - India</span>
+                </div>
+                <p class="article-summary">BJP leaders walk out of all-party meet on RDG, call it ‘propaganda’; ‘Opp in tight position’: CM&amp;nbsp;&amp;nbsp;The Indian ExpressBJP slams Sukhu govt over fiscal ‘mismanagement’, walks out of all-party meet&amp;nbsp;&amp;nbsp;Times of IndiaParmars advice to ...</p>
+            </article>
+
+            <article class="article">
+                <h3 class="article-title">
+                    <a href="https://www.ndtv.com/india-news/supreme-court-asks-himachal-pradesh-to-hold-local-body-polls-by-may-31-10999049#publisher=newsstand" target="_blank" rel="noopener">Supreme Court Asks Himachal Pradesh To Hold Local Body Polls By May 31</a>
+                </h3>
+                <div class="article-meta">
+                    <span class="source">NDTV - India</span>
+                </div>
+                <p class="article-summary">In a significant relief to the Himachal Pradesh government, the Supreme Court on Friday extended from April 30 to May 31 the deadline fixed by the high court for holding polls for local bodies in the state. A bench comprising Chief Justice Surya K...</p>
+            </article>
+        </section>
+
+        <section class="category">
+            <div class="category-header">
+                <span class="category-emoji">🌍</span>
+                <h2 class="category-title" style="color: #10B981">Geopolitics / International Relations</h2>
+            </div>
+
+            <article class="article">
+                <h3 class="article-title">
+                    <a href="https://www.thehindu.com/news/international/russia-ukraine-peace-talk-round-two-geneva-dates-updates/article70628146.ece" target="_blank" rel="noopener">New round of U.S.-brokered Ukraine peace talks in Geneva from February 17; Vladimir Medinsky to lead Russian delegation</a>
+                </h3>
+                <div class="article-meta">
+                    <span class="source">The Hindu - International</span>
+                </div>
+                <p class="article-summary">Another round of U.S.-brokered talks between envoys from Russia and Ukraine will take place next week in Geneva, days ahead of the fourth anniversary of the all-out Russian invasion of its neighbour, officials in Moscow and Kyiv said on Friday (Fe...</p>
+            </article>
+
+            <article class="article">
+                <h3 class="article-title">
+                    <a href="https://www.bbc.com/news/articles/cnv63q1vpv1o?at_medium=RSS&at_campaign=rss" target="_blank" rel="noopener">The war dead pictured on banned Ukrainian athlete&#39;s helmet</a>
+                </h3>
+                <div class="article-meta">
+                    <span class="source">BBC World</span>
+                </div>
+                <p class="article-summary">According to Angels of Sport, during her school presidential election campaign she wrote about herself: &quot;I&#39;d like to tell you a little about myself: I&#39;m 15 years old, I have a music education, and I&#39;m passionate about learning English. My hobby is...</p>
+            </article>
+
+            <article class="article">
+                <h3 class="article-title">
+                    <a href="https://www.aljazeera.com/news/2026/2/14/arundhati-roy-shocked-by-jurys-gaza-remarks-quits-berlin-film-festival?traffic_source=rss" target="_blank" rel="noopener">Arundhati Roy ‘shocked’ by jury’s Gaza remarks, quits Berlin film festival</a>
+                </h3>
+                <div class="article-meta">
+                    <span class="source">Al Jazeera</span>
+                </div>
+                <p class="article-summary">Jury chair Wim Wenders said filmmakers ‘have to stay out of politics’ when asked about German support for Israel’s genocidal war in Gaza. Indian author Arundhati Roy has announced that she is withdrawing from the Berlin International Film Festival...</p>
+            </article>
+
+            <article class="article">
+                <h3 class="article-title">
+                    <a href="https://www.thehindu.com/news/international/african-union-summit-opens-as-youth-anger-grows-over-bloc-of-old-leaders/article70631351.ece" target="_blank" rel="noopener">African Union summit opens as youth anger grows over &#39;bloc of old leaders&#39;</a>
+                </h3>
+                <div class="article-meta">
+                    <span class="source">The Hindu - International</span>
+                </div>
+                <p class="article-summary">Africa&#39;s top regional body is hosting its annual summit in Ethiopia this weekend to discuss the future of the continent of some 1.4 billion people, but across the continent the organisation is becoming less popular. Set up to “promote the unity an...</p>
+            </article>
+
+            <article class="article">
+                <h3 class="article-title">
+                    <a href="https://www.thehindu.com/news/international/separate-talks-on-iran-and-ukraine-russia-set-for-tuesday-in-geneva-source-says/article70631249.ece" target="_blank" rel="noopener">Separate talks on Iran and Ukraine-Russia set for Tuesday in Geneva, source says</a>
+                </h3>
+                <div class="article-meta">
+                    <span class="source">The Hindu - International</span>
+                </div>
+                <p class="article-summary">Two ⁠sets of diplomatic negotiations, on Ukraine and Iran, are set to ‌take place in Geneva on Tuesday (February 17, 2026), a source ‌briefed on the ‌matter ⁠told Reuters on Friday (February 13, 2026). A U.S.</p>
+            </article>
+        </section>
+
+        <footer>
+            <p class="update-time">Last updated: 2026-02-14 12:34:11 IST</p>
+            <p>Powered by <a href="https://github.com">News Digest Agent</a> 🤖</p>
+        </footer>
+    </div>
+</body>
+</html>

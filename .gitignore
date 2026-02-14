@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.env
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Logs (keep directory, ignore contents)
+logs/*.log
+
+# Keep docs/ for GitHub Pages (HTML output)
+# Don't ignore docs/
+
+# Temporary files
+*.tmp
+*.temp

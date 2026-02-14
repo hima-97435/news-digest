@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+Daily News Digest Agent - macOS LaunchAgent
+============================================
+This plist file schedules the news agent to run daily at 7:30 PM IST (14:00 UTC).
+
+INSTALLATION:
+1. Update the paths below to match your system
+2. Copy this file to ~/Library/LaunchAgents/
+   cp launchd/com.user.newsagent.plist ~/Library/LaunchAgents/
+3. Load the agent:
+   launchctl load ~/Library/LaunchAgents/com.user.newsagent.plist
+4. Verify it's loaded:
+   launchctl list | grep newsagent
+
+UNINSTALL:
+   launchctl unload ~/Library/LaunchAgents/com.user.newsagent.plist
+   rm ~/Library/LaunchAgents/com.user.newsagent.plist
+
+MANUAL RUN (for testing):
+   launchctl start com.user.newsagent
+
+VIEW LOGS:
+   tail -f /Users/himanshu/Desktop/coding/stat/demo-/news_agent/logs/newsagent.log
+
+NOTE: 7:30 PM IST = 14:00 UTC (when IST is UTC+5:30)
+macOS LaunchAgent uses local time, so we set 19:30 directly.
+-->
+<plist version="1.0">
+<dict>
+    <!-- Unique identifier for this agent -->
+    <key>Label</key>
+    <string>com.user.newsagent</string>
+    
+    <!-- Program to execute -->
+    <key>ProgramArguments</key>
+    <array>
+        <!-- Python interpreter path - UPDATE THIS to your Python 3.11+ path -->
+        <!-- Use: which python3 to find your Python path -->
+        <string>/Users/himanshu/Desktop/coding/stat/demo-/news_agent/venv/bin/python3</string>
+        
+        <!-- Path to main.py - UPDATE THIS to your actual path -->
+        <string>/Users/himanshu/Desktop/coding/stat/demo-/news_agent/main.py</string>
+    </array>
+    
+    <!-- Working directory -->
+    <key>WorkingDirectory</key>
+    <string>/Users/himanshu/Desktop/coding/stat/demo-/news_agent</string>
+    
+    <!-- Schedule: Run at 7:30 PM local time (IST) -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>19</integer>
+        <key>Minute</key>
+        <integer>30</integer>
+    </dict>
+    
+    <!-- Standard output log -->
+    <key>StandardOutPath</key>
+    <string>/Users/himanshu/Desktop/coding/stat/demo-/news_agent/logs/launchd_stdout.log</string>
+    
+    <!-- Standard error log -->
+    <key>StandardErrorPath</key>
+    <string>/Users/himanshu/Desktop/coding/stat/demo-/news_agent/logs/launchd_stderr.log</string>
+    
+    <!-- Environment variables -->
+    <key>EnvironmentVariables</key>
+    <dict>
+        <!-- Ensure Python can find modules -->
+        <key>PYTHONPATH</key>
+        <string>/Users/himanshu/Desktop/coding/stat/demo-/news_agent</string>
+        
+        <!-- Set path to include common locations -->
+        <key>PATH</key>
+        <string>/usr/local/bin:/usr/bin:/bin:/opt/homebrew/bin</string>
+    </dict>
+    
+    <!-- Run only once and exit (no persistent daemon) -->
+    <key>RunAtLoad</key>
+    <false/>
+    
+    <!-- Don't restart if it exits -->
+    <key>KeepAlive</key>
+    <false/>
+    
+    <!-- Timeout in seconds (10 minutes should be plenty) -->
+    <key>TimeOut</key>
+    <integer>600</integer>
+    
+    <!-- Nice level (lower priority to not impact system) -->
+    <key>Nice</key>
+    <integer>10</integer>
+    
+    <!-- Process type -->
+    <key>ProcessType</key>
+    <string>Background</string>
+</dict>
+</plist>
